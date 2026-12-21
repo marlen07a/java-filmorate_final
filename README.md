@@ -23,7 +23,7 @@ Team project of five students in the Yandex Practicum Java Developer program. Ea
 - **Directors:** the whole feature: `directors` and `films_directors` tables, `DirectorController` with full CRUD, `DirectorService`, and a director's films sorted by year or likes.
 - **Popular films filter:** top films filtered by genre and year (`GET /films/popular?count=&genreId=&year=`).
 - **User deletion** endpoint.
-- **Query optimization:** removed N+1 queries (genres and directors were loaded in a loop per film) by loading them in batches, and switched repeated inserts to `JdbcTemplate.batchUpdate()`.
+- **Query optimization:** replaced per-item queries in loops (checking genres and directors, loading films) with single `IN (...)` queries, and switched repeated inserts to `JdbcTemplate.batchUpdate()`.
 
 ## Tech stack
 
