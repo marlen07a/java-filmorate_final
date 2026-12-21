@@ -18,6 +18,13 @@ Team project of five students in the Yandex Practicum Java Developer program. Ea
 - **Activity feed:** a log of each user's actions (likes, reviews, friends).
 - Global API error handling with clear messages and status codes.
 
+## My part
+
+- **Directors:** the whole feature: `directors` and `films_directors` tables, `DirectorController` with full CRUD, `DirectorService`, and a director's films sorted by year or likes.
+- **Popular films filter:** top films filtered by genre and year (`GET /films/popular?count=&genreId=&year=`).
+- **User deletion** endpoint.
+- **Query optimization:** removed N+1 queries (genres and directors were loaded in a loop per film) by loading them in batches, and switched repeated inserts to `JdbcTemplate.batchUpdate()`.
+
 ## Tech stack
 
 Java 21 · Spring Boot 3.2 · Spring JDBC (JdbcTemplate) · H2 · Maven · Lombok · Bean Validation · Postman tests in GitHub Actions
